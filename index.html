@@ -1952,7 +1952,7 @@ function makeCard(d){
   const univUrl = (typeof UNIV_LINKS !== 'undefined' && UNIV_LINKS[d.univ]) || null;
   const univLink = univUrl
     ? `<a href="${univUrl}" target="_blank" rel="noopener noreferrer" class="univ-link not-printable"
-         title="${escHtml(d.univ)} 입학처 바로가기" onclick="event.stopPropagation()">🔗</a>`
+         title="${escHtml(d.univ)} 공식 입학처 바로가기" onclick="event.stopPropagation()">🔗</a>`
     : '';
 
   return `<article class="card" role="listitem" data-id="${escHtml(d.id)}" id="card_${safeId}"
@@ -2009,7 +2009,7 @@ function renderDetailContent(d){
     ${univUrl ? `<div class="detail-actions">
       <a href="${univUrl}" target="_blank" rel="noopener noreferrer"
         class="btn-univ-link not-printable" onclick="event.stopPropagation()">
-        🏫 ${escHtml(d.univ)} 입학처 · 모집요강 확인
+        🏫 ${escHtml(d.univ)} 공식 입학처 · 모집요강 확인
       </a>
     </div>` : ''}
     ${sourceNote(d)}`;
@@ -2049,7 +2049,7 @@ window.openBottomSheet = function(id){
     </div>
     ${univUrl ? `<div class="bs-actions">
       <a href="${univUrl}" target="_blank" rel="noopener noreferrer" class="bs-univ-link">
-        🏫 ${escHtml(d.univ)} 입학처
+        🏫 ${escHtml(d.univ)} 공식 입학처
       </a>
     </div>` : ''}`;
 
@@ -2280,19 +2280,6 @@ window.loadMore = function(){
 };
 
 /* ── TOGGLE DETAIL ── */
-/* ── 대학별 입학처 URL ── */
-const UNIV_LINKS = {
-  '강원대학교':        'https://ipsi.kangwon.ac.kr',
-  '경기대학교':        'https://admission.kyonggi.ac.kr',
-  '동국대학교':        'https://admission.dongguk.edu',
-  '서울과학기술대학교': 'https://admission.seoultech.ac.kr',
-  '숙명여자대학교':    'https://admission.sookmyung.ac.kr',
-  '연세대학교':        'https://admission.yonsei.ac.kr',
-  '인천대학교':        'https://inu.ac.kr/ipsi',
-  '충남대학교':        'https://adms.cnu.ac.kr',
-  '한국외국어대학교':  'https://ipsi.hufs.ac.kr',
-};
-
 /* ── CARD CLICK (카드 전체 클릭 → 상세보기 토글) ── */
 window.handleCardClick = function(e, id){
   if(e.target.closest('.btn-detail') ||
